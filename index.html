@@ -247,14 +247,17 @@
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--muted);
-      height: 36px;
-      padding: 0 12px;
+      min-height: 38px;
+      padding: 8px 12px;
       border-radius: 999px;
       font: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       box-shadow: var(--shadow);
+      display: inline-flex;
+      align-items: center;
+      text-align: left;
     }
 
     .cat b {
@@ -564,6 +567,8 @@
       .tags { grid-column: 2; flex-direction: row; flex-wrap: wrap; }
       .file-btn { flex: 1 1 140px; }
       .verdict-grid { grid-template-columns: 1fr; }
+      .cats { flex-direction: column; }
+      .cat { width: 100%; border-radius: 14px; }
     }
   </style>
 </head>
@@ -589,21 +594,15 @@
         <input id="search" type="search" placeholder="Search questions, options, or IDs…" autocomplete="off" />
       </label>
       <div class="stat">Showing <b id="shown">0</b> of <b id="total">0</b></div>
-      <select class="filter" id="verdict-filter" aria-label="Filter by verdict">
-        <option value="all">All verdicts</option>
-        <option value="unreviewed">No verdict yet</option>
-        <option value="original">Database option is correct</option>
-        <option value="ai">AI option is correct</option>
-        <option value="both_correct">Both are correct</option>
-        <option value="both_wrong">Both are wrong</option>
-      </select>
       <button class="export" id="export" type="button">Export verdicts</button>
     </div>
 
     <div class="legend" id="legend">
-      <span class="swatch"><i class="db"></i> Database option</span>
+      <span class="swatch"><i class="db"></i> Database answer</span>
       <span class="swatch"><i class="ai"></i> AI selected</span>
     </div>
+
+    <div class="cats" id="cats"></div>
 
     <div id="drop" class="drop hidden">
       <h2>Load the JSON file</h2>
@@ -624,10 +623,15 @@
     const PAGE_SIZE = 10;
     const STORE_KEY = "audit-verdicts-review";
     const MISMATCH_VERDICTS = [
-      { id: "original", label: "Database option is correct" },
+      { id: "original", label: "Original option is correct" },
       { id: "ai", label: "AI option is correct" },
-      { id: "both_correct", label: "Both are correct" },
-      { id: "both_wrong", label: "Both are wrong" },
+      { id: "both_correct", label: "Original and AI both correct" },
+      { id: "both_wrong", label: "Original and AI both wrong" },
+    ];
+    const CATEGORIES = [
+      { id: "all", label: "All" },
+      { id: "unreviewed", label: "Unreviewed" },
+      ...MISMATCH_VERDICTS,
     ];
     const FILES = [
       { id: "gemini", label: "Gemini", hint: "5 mismatches", brand: "Gemini", file: "./data/mismatches-v9%20(4).json" },
@@ -660,7 +664,7 @@
       pagerTop: document.getElementById("pager-top"),
       pagerBottom: document.getElementById("pager-bottom"),
       exportBtn: document.getElementById("export"),
-      verdictFilter: document.getElementById("verdict-filter"),
+      cats: document.getElementById("cats"),
     };
 
     function loadVerdicts() {
@@ -830,6 +834,26 @@
       return hay.includes(q);
     }
 
+    function counts() {
+      const tally = { all: items.length, unreviewed: 0 };
+      for (const v of MISMATCH_VERDICTS) tally[v.id] = 0;
+      for (const item of items) {
+        const chosen = getVerdict(item);
+        if (!chosen) tally.unreviewed += 1;
+        else if (tally[chosen] != null) tally[chosen] += 1;
+      }
+      return tally;
+    }
+
+    function renderCats() {
+      const tally = counts();
+      els.cats.innerHTML = CATEGORIES.map((c) => `
+        <button type="button" class="cat ${verdictFilter === c.id ? "active" : ""}" data-cat="${c.id}">
+          ${escapeHtml(c.label)} <b>${tally[c.id] || 0}</b>
+        </button>
+      `).join("");
+    }
+
     function matchesVerdict(item) {
       if (verdictFilter === "all") return true;
       const v = getVerdict(item);
@@ -909,6 +933,7 @@
       els.list.innerHTML = slice.map(({ item, i }) => cardHtml(item, i)).join("");
       renderFiles();
       renderHeader();
+      renderCats();
       renderPagers(pages, visible.length > 0);
       typeset(els.list);
     }
@@ -949,8 +974,10 @@
 
     els.search.addEventListener("input", () => { page = 1; render(); });
 
-    els.verdictFilter.addEventListener("change", () => {
-      verdictFilter = els.verdictFilter.value;
+    els.cats.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat");
+      if (!btn) return;
+      verdictFilter = btn.dataset.cat;
       page = 1;
       render();
     });
@@ -972,6 +999,7 @@
       verdicts[input.name.slice("verdict-".length)] = input.value;
       saveVerdicts();
       if (verdictFilter !== "all") render();
+      else renderCats();
     });
 
     els.list.addEventListener("click", async (e) => {
