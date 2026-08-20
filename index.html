@@ -157,6 +157,38 @@
     }
     .file-btn.active small { color: #d9d2c4; }
 
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .share-bar .share-btn,
+    .share-bar .share-status {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      box-shadow: var(--shadow);
+    }
+
+    .share-bar .share-btn {
+      appearance: none;
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .share-bar .share-btn:disabled { opacity: 0.5; cursor: default; }
+    .share-bar .share-status { color: var(--muted); border: 1px solid var(--line); background: var(--card); }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -585,6 +617,12 @@
 
     <div class="files" id="files"></div>
 
+    <div class="share-bar">
+      <button class="share-btn" id="upload-shared" type="button">Upload to shared</button>
+      <span class="share-status" id="share-status">Shared uploads need Netlify</span>
+      <input id="upload-file" type="file" accept="application/json,.json" hidden />
+    </div>
+
     <div class="toolbar">
       <label class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -639,12 +677,20 @@
       { id: "old", label: "Old", hint: "173 mismatches", brand: "Gemini", file: "./data/mismatches-v8.json" },
     ];
 
+    const API = {
+      upload: "/api/upload-json",
+      get: "/api/get-json",
+      list: "/api/list-json",
+    };
+
     let cache = { gemini: [], meta: [], old: [] };
+    let sources = { gemini: "local", meta: "local", old: "local" };
     let current = FILES[0];
     let items = [];
     let page = 1;
     let verdictFilter = "all";
     let verdicts = loadVerdicts();
+    let apiReady = false;
 
     const els = {
       files: document.getElementById("files"),
@@ -665,6 +711,9 @@
       pagerBottom: document.getElementById("pager-bottom"),
       exportBtn: document.getElementById("export"),
       cats: document.getElementById("cats"),
+      uploadShared: document.getElementById("upload-shared"),
+      uploadFile: document.getElementById("upload-file"),
+      shareStatus: document.getElementById("share-status"),
     };
 
     function loadVerdicts() {
@@ -907,18 +956,73 @@
       });
     }
 
+    function sourceLabel(id) {
+      return sources[id] === "shared" ? "shared" : "local";
+    }
+
+    function setShareStatus(text) {
+      els.shareStatus.textContent = text;
+    }
+
     function renderFiles() {
       els.files.innerHTML = FILES.map((f) => `
         <button type="button" class="file-btn ${current.id === f.id ? "active" : ""}" data-id="${f.id}">
           ${escapeHtml(f.label)}
-          <small>${escapeHtml(f.hint)}</small>
+          <small>${escapeHtml(f.hint)} · ${sourceLabel(f.id)}</small>
         </button>
       `).join("");
     }
 
     function renderHeader() {
-      els.pill.innerHTML = `${escapeHtml(current.label)} <span class="full">${escapeHtml(current.hint)}</span>`;
-      els.lede.textContent = "Green is the database option. Yellow is what the model chose. Switch between Gemini, Meta, and Old.";
+      const src = sourceLabel(current.id);
+      els.pill.innerHTML = `${escapeHtml(current.label)} <span class="full">${escapeHtml(current.hint)} · ${src}</span>`;
+      els.lede.textContent = "Green is the database option. Yellow is what the model chose. Upload shared JSON so everyone on this site sees the same file.";
+    }
+
+    async function fetchShared(slot) {
+      const res = await fetch(`${API.get}?slot=${encodeURIComponent(slot)}`);
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`get ${slot} failed`);
+      const body = await res.json();
+      return Array.isArray(body.data) ? { data: body.data, meta: body.meta } : null;
+    }
+
+    async function fetchLocal(file) {
+      const res = await fetch(file);
+      if (!res.ok) throw new Error("local missing");
+      return res.json();
+    }
+
+    async function loadSlot(slot) {
+      const def = FILES.find((f) => f.id === slot);
+      try {
+        const shared = await fetchShared(slot);
+        if (shared) {
+          cache[slot] = shared.data;
+          sources[slot] = "shared";
+          def.hint = `${shared.data.length} mismatches`;
+          return;
+        }
+      } catch {
+        /* fall back to bundled local JSON */
+      }
+      const data = await fetchLocal(def.file);
+      cache[slot] = data;
+      sources[slot] = "local";
+      def.hint = `${data.length} mismatches`;
+    }
+
+    async function probeApi() {
+      try {
+        const res = await fetch(API.list);
+        apiReady = res.ok;
+      } catch {
+        apiReady = false;
+      }
+      setShareStatus(apiReady
+        ? "Shared storage ready — upload overwrites the current tab for everyone"
+        : "Local mode — shared upload works after Netlify deploy");
+      els.uploadShared.disabled = !apiReady;
     }
 
     function render() {
@@ -948,21 +1052,55 @@
     }
 
     async function boot() {
+      await probeApi();
       try {
-        const [gemini, meta, old] = await Promise.all([
-          fetch("./data/mismatches-v9%20(4).json").then((r) => { if (!r.ok) throw new Error("gemini"); return r.json(); }),
-          fetch("./data/mismatches-v9%20(5).json").then((r) => { if (!r.ok) throw new Error("meta"); return r.json(); }),
-          fetch("./data/mismatches-v8.json").then((r) => { if (!r.ok) throw new Error("old"); return r.json(); }),
-        ]);
-        cache = { gemini, meta, old };
-        FILES[0].hint = `${gemini.length} mismatches`;
-        FILES[1].hint = `${meta.length} mismatches`;
-        FILES[2].hint = `${old.length} mismatches`;
+        await Promise.all([loadSlot("gemini"), loadSlot("meta"), loadSlot("old")]);
         showTab("gemini");
       } catch {
         els.loader.classList.add("hidden");
         els.drop.classList.remove("hidden");
+        els.dropCopy.textContent = "Couldn’t load local or shared JSON. Choose a file, or deploy with Netlify Functions.";
         renderFiles();
+      }
+    }
+
+    async function uploadSharedFile(file) {
+      let data;
+      try {
+        data = JSON.parse(await file.text());
+      } catch {
+        setShareStatus("That file is not valid JSON");
+        return;
+      }
+      if (!Array.isArray(data) || !data.length || !data[0]?.questionId) {
+        setShareStatus("JSON must be an array of questions with questionId");
+        return;
+      }
+
+      els.uploadShared.disabled = true;
+      setShareStatus(`Uploading to ${current.label}…`);
+      try {
+        const res = await fetch(API.upload, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            slot: current.id,
+            filename: file.name,
+            data,
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || `Upload failed (${res.status})`);
+
+        cache[current.id] = data;
+        sources[current.id] = "shared";
+        current.hint = `${data.length} mismatches`;
+        showTab(current.id);
+        setShareStatus(`Shared ${current.label} updated · ${data.length} questions · visible to everyone`);
+      } catch (err) {
+        setShareStatus(err.message || "Upload failed");
+      } finally {
+        els.uploadShared.disabled = !apiReady;
       }
     }
 
@@ -1030,10 +1168,28 @@
       useManual(JSON.parse(await file.text()));
     });
 
+    els.uploadShared.addEventListener("click", () => {
+      if (!apiReady) {
+        setShareStatus("Deploy to Netlify first, then upload works for everyone");
+        return;
+      }
+      els.uploadFile.click();
+    });
+
+    els.uploadFile.addEventListener("change", async () => {
+      const file = els.uploadFile.files[0];
+      els.uploadFile.value = "";
+      if (!file) return;
+      await uploadSharedFile(file);
+    });
+
     function useManual(data) {
       const rows = Array.isArray(data) ? data : [];
       cache[current.id] = rows;
+      sources[current.id] = "local";
+      current.hint = `${rows.length} mismatches`;
       showTab(current.id);
+      setShareStatus("Loaded only in this browser — use Upload to shared for everyone");
     }
 
     boot();
