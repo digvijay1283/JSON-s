@@ -1,0 +1,631 @@
+[
+  {
+    "questionId": "0b98b2c4-d885-487d-8c72-7089342b62b1",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T04:57:21.617Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "14971a89-0ebf-4d0c-a7a1-c27ed800d51b",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.674Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14a2b30d-9e9e-4d8f-a05c-271f160a16e3",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.678Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14af52b4-1657-450a-a0fa-f0847cfc9623",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.680Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14bbd4ce-3f34-4a3e-ac1c-ec119c2fad15",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.681Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14c00de6-3e1f-4d27-aed1-b21b27aa51cb",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.682Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14cae1cf-d217-424e-81eb-6390720ed696",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.684Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14d1a94d-ceb9-4323-8ba4-8b2122c6f79a",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.685Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14d846fe-7401-49e0-9300-a47010d8417c",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.687Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14ef5f50-016e-4628-bd04-eaea2588b1b5",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.688Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "14f138ad-6a2a-4574-adc9-b38dec224151",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Pinus\",\"2.8\",\"decreased level of estrogen\",\"$${1 \\\\over {2\\\\pi f\\\\left( {2\\\\pi f\\\\,L + R} \\\\right)}}$$\",\"RNA and protein synthesis\",\"?\",\"grow and multiply in very deep marine sediments\",\"0.01\",\"3.59 $$\\\\mathop A\\\\limits^ \\\\circ $$\"]}",
+    "processedAt": "2026-08-20T05:00:17.690Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "18c0abf5-0b1c-4b93-8a5a-f565919a31bc",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:00:17.766Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "1d08455a-a341-4b70-ba62-d1af1dc2fc66",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:00:56.985Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "1ea33d72-51c7-4b1e-8726-3f0d0eb7b5d9",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.213Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1eba6c3e-f231-4bd8-8cbe-b19fef1c72b4",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.215Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1ecebb37-19d8-4397-ac47-424e3a48e8d5",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.217Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1ee4b35e-194a-497a-8f5c-ff93463eb63d",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.218Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1ee5ccff-53f8-4961-a211-efc9b28e9f75",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.220Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1eedfad0-5c05-414e-9b69-6526c880909e",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.222Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1f19bc25-a766-4c15-b94d-dc0b2b8657f4",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.224Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1f1f8781-baf4-4e5f-9234-4febbfef937e",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.226Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1f203b40-689e-49c6-adb7-888727884499",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.227Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "1f21b5f3-f762-4bec-8636-d890407bd6b0",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"C and D only\",\"are equal to each other in magnitude\",\"14 $$\\\\times$$ 10^(2)\",\"RuBP carboxylase - oxygenase\",\"All plant cells\",\"Fructose, calcium and certain enzymes\",\"?\",\"(b), (d) and (e) only\",\"go on increasing with time.\",\"A-II, B-IV, C-III, D-I\"]}",
+    "processedAt": "2026-08-20T05:01:46.229Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "21c6c8ec-24ba-4304-8cd1-b4bb75b88ee8",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:01:46.318Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "2b19d8a9-2b37-49fe-a3fe-0e8f2f149b13",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:03:52.683Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "3edfb984-3a6e-4032-8723-d0f130394f63",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"?\",\"Root tip\",\"cucumber.\"]}",
+    "processedAt": "2026-08-20T05:08:29.129Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "3f09ee4d-17f4-460d-8edb-6966ca00f929",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"?\",\"Root tip\",\"cucumber.\"]}",
+    "processedAt": "2026-08-20T05:08:29.130Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "3f1a809a-f605-4765-99cd-1d7d76a55454",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"?\",\"Root tip\",\"cucumber.\"]}",
+    "processedAt": "2026-08-20T05:08:29.131Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "3f610fd8-3f6a-459f-b53d-84a31903df25",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"?\",\"Root tip\",\"cucumber.\"]}",
+    "processedAt": "2026-08-20T05:08:29.132Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "4d8073cd-081c-4f60-9b4d-9745466a741f",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:10:16.185Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "52833f3c-8d06-4df2-b4d7-2871b4b0a3ab",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:11:17.151Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "54de5cb2-e1e7-45a7-bc59-6b6f5c5a5874",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.276Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "54dfa22e-98a8-4054-ba75-390e1df60760",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.277Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "54fb6bee-e16c-4a64-9d0c-48810f08d12a",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.279Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "55039d21-7300-4508-a2c4-5633c6441465",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.280Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "551304a1-3a43-4ebf-8b75-e7fdc53c3290",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.281Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "552273e1-242a-426f-bc24-a24c5f840a36",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.282Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "552583e4-a61b-4650-8dd8-2dbb9bb9c537",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.284Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "5534c219-f0fd-4abd-911f-d45f5a0f4cbd",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.285Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "554bf080-67f4-4de3-b3c2-152acf29c888",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.287Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "55586baa-58f3-4f9f-8fe5-03e4af9e174a",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"A, B and C only\",\"oxidation of glucose to pyruvate\",\"Serum globulins\",\"A-II, B-III, C-IV, D-I\",\"facilitated transport\",\"NaCl < LiCl < BeCl_(2)\",\"16%\",\"guide the entry of pollen tube.\",\"The resolution power of the electron microscope is much higher than that of the light microscope\",\"Log phase\"]}",
+    "processedAt": "2026-08-20T05:11:53.288Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "5977420b-5e41-4c6b-a473-7760cecdbd97",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.268Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "5981fcc0-c854-4611-95fa-d11c95896e89",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.269Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "5985f087-fa8e-4314-a7fe-3e2cc64239ca",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.270Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "59931ffc-80ae-4f43-a722-19a32adef479",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.271Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "599c258d-7013-4ba1-ae58-100650129e2e",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.272Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "59aa62a9-d3cf-4c06-8976-4d08a78cae5a",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.274Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "59c44701-601f-4560-81d2-fe91c8b3ea27",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.275Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "59e19d55-92f7-48f0-9953-3064bfc92424",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.276Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "59e601f5-3174-41fd-b536-921731b99126",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.277Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "59ecf7ce-f0b2-42de-871a-eb1713920cfd",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"?\",\"Δ L = 0.5 , Δ T = 0.01 , n = 20\",\"Parathyroid hormone $$-$$ Tetany\",\"Hemichordata\",\"sublimation\",\"Downstream processing\",\"lack of random mating\",\"A, B and C only\",\"Mn^(3+)\",\"352 g\"]}",
+    "processedAt": "2026-08-20T05:12:46.278Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "616f0f1d-6f8c-4f24-a50b-8af198e12d29",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.277Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "61743ddb-4071-47e5-864e-607e44fc1972",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.278Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "61802b0f-e966-4531-96a3-9816b31eb89e",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.281Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "618523cc-1e9a-48ba-aa08-048a098385f9",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.282Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "619660a6-2131-4a8b-b1f6-82a5b4a65dae",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.283Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "61a1a104-67a6-4ea9-bd10-8922563707c7",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.284Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "61bb0050-e45a-42d8-a200-be8caa209642",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.285Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "61c7f996-5acc-4e90-914d-6ef5df50793a",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.287Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "61c85d90-e3e1-4b68-901c-a1c7abf203aa",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.288Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "61d1d9b9-4b3d-45dd-bf3a-45f0e056101a",
+    "reason": "parse",
+    "httpStatus": null,
+    "attempt": 2,
+    "raw": "{\"a\":[\"0.02 V\",\"observable characteristics of existing organisms\",\"$${{hc} \\\\over {2\\\\lambda }}$$\",\"8 N in $$-$$ z direction\",\"?\",\"?\",\"$${{M\\\\omega } \\\\over {M + 2m}}$$\",\"C and D only\",\"$$\\\\sqrt 5 :\\\\sqrt 6 $$\",\"B $>$ E $>$ A $>$ D $>$ C\"]}",
+    "processedAt": "2026-08-20T05:13:54.289Z",
+    "model": "meta/muse-spark-1.2-contributor"
+  }
+,
+  {
+    "questionId": "68c38010-df8e-4533-9522-15050bce35da",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:14:31.436Z",
+    "model": null
+  }
+,
+  {
+    "questionId": "68e32b23-b054-45d5-aeb1-1affd6f2b2c7",
+    "reason": "missing_explanation",
+    "httpStatus": null,
+    "attempt": 0,
+    "raw": "(empty)",
+    "processedAt": "2026-08-20T05:14:31.442Z",
+    "model": null
+  }
+]

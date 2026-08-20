@@ -1,0 +1,371 @@
+[
+  {
+    "auditVersion": 9,
+    "questionId": "094087b8-ce55-406b-9a2b-879d83e13300",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 3,
+    "aiOptionId": 2,
+    "storedText": "Arthropoda - body divided into head, thorax and abdomen and respiration by tracheae ",
+    "aiText": "Mollusca - normally oviparous and development through a trochophore or veliger larva ",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "google/gemini-3.7-flash",
+    "promptTokens": 228,
+    "completionTokens": 38,
+    "processedAt": "2026-08-20T04:42:04.322Z",
+    "votes": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 2
+      }
+    ],
+    "models": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 2,
+        "text": "Mollusca - normally oviparous and development through a trochophore or veliger larva ",
+        "status": "mismatch",
+        "promptTokens": 228,
+        "completionTokens": 38
+      }
+    ],
+    "modelsAgree": null,
+    "question": "Which one of the following phyla is correctly matched with its two general characteristics?",
+    "options": [
+      {
+        "id": 1,
+        "text": "echinodermata - pentamerous radial symmetry and mostly internal fertilization",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "Mollusca - normally oviparous and development through a trochophore or veliger larva",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "google/gemini-3.7-flash": true
+        }
+      },
+      {
+        "id": 3,
+        "text": "Arthropoda - body divided into head, thorax and abdomen and respiration by tracheae",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "Chordata - notochord at some stage and separate anal and urinary openings to the outside.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "128edec4-da6d-4756-b4c8-110ce957eacc",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 4,
+    "aiOptionId": 3,
+    "storedText": "lone pair - lone pair repulsion only. ",
+    "aiText": "lone pair - lone pair repulsion and lone pair - bond pair repulsion",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "google/gemini-3.7-flash",
+    "promptTokens": 159,
+    "completionTokens": 93,
+    "processedAt": "2026-08-20T04:42:34.800Z",
+    "votes": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 3
+      }
+    ],
+    "models": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 3,
+        "text": "lone pair - lone pair repulsion and lone pair - bond pair repulsion",
+        "status": "mismatch",
+        "promptTokens": 159,
+        "completionTokens": 93
+      }
+    ],
+    "modelsAgree": null,
+    "question": "In BrF_(3) molecule, the lone pairs occupy equatorial positions to minimize",
+    "options": [
+      {
+        "id": 1,
+        "text": "lone pair - bond pair repulsion only",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "bond pair - bond pair repulsion only",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 3,
+        "text": "lone pair - lone pair repulsion and lone pair - bond pair repulsion",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "google/gemini-3.7-flash": true
+        }
+      },
+      {
+        "id": 4,
+        "text": "lone pair - lone pair repulsion only.",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "31dbbc68-e671-4fde-9475-2039d51483ac",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 1,
+    "aiOptionId": 4,
+    "storedText": "Prawn has two pairs of antennae.",
+    "aiText": "Animals belonging to phylum  porifera are marine and frsh water. ",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "google/gemini-3.7-flash",
+    "promptTokens": 199,
+    "completionTokens": 81,
+    "processedAt": "2026-08-20T04:44:06.254Z",
+    "votes": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 4
+      }
+    ],
+    "models": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 4,
+        "text": "Animals belonging to phylum  porifera are marine and frsh water. ",
+        "status": "mismatch",
+        "promptTokens": 199,
+        "completionTokens": 81
+      }
+    ],
+    "modelsAgree": null,
+    "question": "From the following statements select the wrong one",
+    "options": [
+      {
+        "id": 1,
+        "text": "Prawn has two pairs of antennae.",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "Nematocysts are characteristics of the phylum cnidaria.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 3,
+        "text": "Millepedes have two pairs of appendages in each segment of the body.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "Animals belonging to phylum porifera are marine and frsh water.",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "google/gemini-3.7-flash": true
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "35475648-9245-4155-9e9b-e90d150d57aa",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 4,
+    "aiOptionId": 3,
+    "storedText": "Black soil – Rich in calcium carbonate ",
+    "aiText": "Terra rossa – Most suitable for roses",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "google/gemini-3.7-flash",
+    "promptTokens": 274,
+    "completionTokens": 111,
+    "processedAt": "2026-08-20T04:44:14.313Z",
+    "votes": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 3
+      }
+    ],
+    "models": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 3,
+        "text": "Terra rossa – Most suitable for roses",
+        "status": "mismatch",
+        "promptTokens": 274,
+        "completionTokens": 111
+      }
+    ],
+    "modelsAgree": null,
+    "question": "In which of the following pairs is the specific\ncharacteristic of a soil not correctly matched ?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Chernozems – Richest soil in the world",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "Laterite – Contains aluminium compound",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 3,
+        "text": "Terra rossa – Most suitable for roses",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "google/gemini-3.7-flash": true
+        }
+      },
+      {
+        "id": 4,
+        "text": "Black soil – Rich in calcium carbonate",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "37971a49-b1d8-4bfa-a2e2-3b94813af74c",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 3,
+    "aiOptionId": 1,
+    "storedText": "Formation of the contractile ring, and formation of the phragmoplast",
+    "aiText": "Decondensation fromchromosomes. and reassembly of the nuclear lamina",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "google/gemini-3.7-flash",
+    "promptTokens": 225,
+    "completionTokens": 88,
+    "processedAt": "2026-08-20T04:44:20.555Z",
+    "votes": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 1
+      }
+    ],
+    "models": [
+      {
+        "model": "google/gemini-3.7-flash",
+        "optionId": 1,
+        "text": "Decondensation fromchromosomes. and reassembly of the nuclear lamina",
+        "status": "mismatch",
+        "promptTokens": 225,
+        "completionTokens": 88
+      }
+    ],
+    "modelsAgree": null,
+    "question": "Which one of the following precedes reformation of the nuclear envelope during M phase of the cell cycle?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Decondensation fromchromosomes. and reassembly of the nuclear lamina",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "google/gemini-3.7-flash": true
+        }
+      },
+      {
+        "id": 2,
+        "text": "Transcription from chromosomes, and reassembly of the nuclear lamina",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 3,
+        "text": "Formation of the contractile ring, and formation of the phragmoplast",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "Formation of the contractile ring, and transcription from chromosomes.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "google/gemini-3.7-flash": false
+        }
+      }
+    ]
+  }
+]
