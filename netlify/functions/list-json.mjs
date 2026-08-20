@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 
-const SLOTS = ["gemini", "meta", "old"];
+const INDEX_KEY = "uploads-index";
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -18,23 +18,12 @@ export default async (req) => {
   if (req.method !== "GET") return json(405, { error: "Use GET" });
 
   const store = getStore("audit-datasets");
-  const slots = {};
+  const uploads = (await store.get(INDEX_KEY, { type: "json" })) || [];
 
-  for (const slot of SLOTS) {
-    const meta = await store.get(`${slot}:meta`, { type: "json" });
-    if (meta) {
-      slots[slot] = { shared: true, ...meta };
-      continue;
-    }
-    const data = await store.get(slot, { type: "json" });
-    if (Array.isArray(data)) {
-      slots[slot] = { shared: true, slot, count: data.length };
-    } else {
-      slots[slot] = { shared: false, slot };
-    }
-  }
-
-  return json(200, { ok: true, slots });
+  return json(200, {
+    ok: true,
+    uploads: Array.isArray(uploads) ? uploads : [],
+  });
 };
 
 export const config = {

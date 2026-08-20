@@ -1,7 +1,5 @@
 import { getStore } from "@netlify/blobs";
 
-const SLOTS = new Set(["gemini", "meta", "old"]);
-
 function json(status, body) {
   return new Response(JSON.stringify(body), {
     status,
@@ -18,19 +16,19 @@ export default async (req) => {
   if (req.method !== "GET") return json(405, { error: "Use GET" });
 
   const url = new URL(req.url);
-  const slot = String(url.searchParams.get("slot") || "").toLowerCase();
-  if (!SLOTS.has(slot)) {
-    return json(400, { error: "slot must be gemini, meta, or old" });
+  const id = String(url.searchParams.get("id") || "").trim();
+  if (!id || !/^u-[a-z0-9-]+$/i.test(id)) {
+    return json(400, { error: "id must be an uploaded dataset id" });
   }
 
   const store = getStore("audit-datasets");
-  const data = await store.get(slot, { type: "json" });
+  const data = await store.get(`data:${id}`, { type: "json" });
   if (!data) {
-    return json(404, { error: "No shared JSON for this slot yet", slot });
+    return json(404, { error: "No shared JSON for this id", id });
   }
 
-  const meta = (await store.get(`${slot}:meta`, { type: "json" })) || {
-    slot,
+  const meta = (await store.get(`meta:${id}`, { type: "json" })) || {
+    id,
     count: Array.isArray(data) ? data.length : 0,
   };
 

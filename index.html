@@ -165,6 +165,19 @@
       margin-top: 14px;
     }
 
+    .share-bar input[type="text"] {
+      flex: 1 1 160px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 0 12px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
     .share-bar .share-btn,
     .share-bar .share-status {
       height: 44px;
@@ -608,7 +621,7 @@
   <div class="wrap">
     <div class="eyebrow"><span class="dot"></span> Flagged questions · Human review</div>
     <h1>Review queue</h1>
-    <p class="lede" id="lede">Green is the database option. Yellow is what the model chose. Switch between Gemini, Meta, and Old.</p>
+    <p class="lede" id="lede">Green is the database option. Yellow is what the model chose. Original tabs stay fixed; each new upload adds a new tab.</p>
 
     <div class="model-banner">
       <span class="label">Showing</span>
@@ -618,7 +631,8 @@
     <div class="files" id="files"></div>
 
     <div class="share-bar">
-      <button class="share-btn" id="upload-shared" type="button">Upload to shared</button>
+      <input id="upload-label" type="text" placeholder="New tab name (optional)" maxlength="60" />
+      <button class="share-btn" id="upload-shared" type="button">Add shared JSON</button>
       <span class="share-status" id="share-status">Shared uploads need Netlify</span>
       <input id="upload-file" type="file" accept="application/json,.json" hidden />
     </div>
@@ -671,10 +685,10 @@
       { id: "unreviewed", label: "Unreviewed" },
       ...MISMATCH_VERDICTS,
     ];
-    const FILES = [
-      { id: "gemini", label: "Gemini", hint: "5 mismatches", brand: "Gemini", file: "./data/mismatches-v9%20(4).json" },
-      { id: "meta", label: "Meta", hint: "6 mismatches", brand: "Meta", file: "./data/mismatches-v9%20(5).json" },
-      { id: "old", label: "Old", hint: "173 mismatches", brand: "Gemini", file: "./data/mismatches-v8.json" },
+    const BUILTIN = [
+      { id: "gemini", label: "Gemini", hint: "5 mismatches", brand: "Gemini", file: "./data/mismatches-v9%20(4).json", builtin: true },
+      { id: "meta", label: "Meta", hint: "6 mismatches", brand: "Meta", file: "./data/mismatches-v9%20(5).json", builtin: true },
+      { id: "old", label: "Old", hint: "173 mismatches", brand: "Gemini", file: "./data/mismatches-v8.json", builtin: true },
     ];
 
     const API = {
@@ -683,9 +697,10 @@
       list: "/api/list-json",
     };
 
-    let cache = { gemini: [], meta: [], old: [] };
-    let sources = { gemini: "local", meta: "local", old: "local" };
-    let current = FILES[0];
+    let tabs = BUILTIN.map((t) => ({ ...t }));
+    let cache = {};
+    let sources = {};
+    let current = tabs[0];
     let items = [];
     let page = 1;
     let verdictFilter = "all";
@@ -713,6 +728,7 @@
       cats: document.getElementById("cats"),
       uploadShared: document.getElementById("upload-shared"),
       uploadFile: document.getElementById("upload-file"),
+      uploadLabel: document.getElementById("upload-label"),
       shareStatus: document.getElementById("share-status"),
     };
 
@@ -956,33 +972,60 @@
       });
     }
 
-    function sourceLabel(id) {
-      return sources[id] === "shared" ? "shared" : "local";
+    function sourceLabel(tab) {
+      if (tab.builtin) return "original";
+      return sources[tab.id] === "shared" ? "shared" : "local";
     }
 
     function setShareStatus(text) {
       els.shareStatus.textContent = text;
     }
 
+    function findTab(id) {
+      return tabs.find((t) => t.id === id) || tabs[0];
+    }
+
+    function addUploadedTab(meta, data, source) {
+      cache[meta.id] = data;
+      sources[meta.id] = source;
+      const existing = tabs.find((t) => t.id === meta.id);
+      if (existing) {
+        existing.hint = `${data.length} mismatches`;
+        existing.label = meta.label || existing.label;
+        existing.brand = meta.brand || existing.brand;
+        return existing;
+      }
+      const tab = {
+        id: meta.id,
+        label: meta.label || meta.filename || "Upload",
+        hint: `${data.length} mismatches`,
+        brand: meta.brand || "Upload",
+        builtin: false,
+      };
+      const builtins = BUILTIN.map((b) => tabs.find((t) => t.id === b.id) || { ...b });
+      const uploads = [tab, ...tabs.filter((t) => !t.builtin && t.id !== tab.id)];
+      tabs = [...builtins, ...uploads];
+      return tab;
+    }
+
     function renderFiles() {
-      els.files.innerHTML = FILES.map((f) => `
+      els.files.innerHTML = tabs.map((f) => `
         <button type="button" class="file-btn ${current.id === f.id ? "active" : ""}" data-id="${f.id}">
           ${escapeHtml(f.label)}
-          <small>${escapeHtml(f.hint)} · ${sourceLabel(f.id)}</small>
+          <small>${escapeHtml(f.hint)} · ${sourceLabel(f)}</small>
         </button>
       `).join("");
     }
 
     function renderHeader() {
-      const src = sourceLabel(current.id);
-      els.pill.innerHTML = `${escapeHtml(current.label)} <span class="full">${escapeHtml(current.hint)} · ${src}</span>`;
-      els.lede.textContent = "Green is the database option. Yellow is what the model chose. Upload shared JSON so everyone on this site sees the same file.";
+      els.pill.innerHTML = `${escapeHtml(current.label)} <span class="full">${escapeHtml(current.hint)} · ${sourceLabel(current)}</span>`;
+      els.lede.textContent = "Green is database. Yellow is AI. Original tabs stay fixed. Add Shared JSON creates a new tab for everyone.";
     }
 
-    async function fetchShared(slot) {
-      const res = await fetch(`${API.get}?slot=${encodeURIComponent(slot)}`);
+    async function fetchShared(id) {
+      const res = await fetch(`${API.get}?id=${encodeURIComponent(id)}`);
       if (res.status === 404) return null;
-      if (!res.ok) throw new Error(`get ${slot} failed`);
+      if (!res.ok) throw new Error(`get ${id} failed`);
       const body = await res.json();
       return Array.isArray(body.data) ? { data: body.data, meta: body.meta } : null;
     }
@@ -993,23 +1036,28 @@
       return res.json();
     }
 
-    async function loadSlot(slot) {
-      const def = FILES.find((f) => f.id === slot);
-      try {
-        const shared = await fetchShared(slot);
-        if (shared) {
-          cache[slot] = shared.data;
-          sources[slot] = "shared";
-          def.hint = `${shared.data.length} mismatches`;
-          return;
+    async function loadBuiltin(tab) {
+      const data = await fetchLocal(tab.file);
+      cache[tab.id] = data;
+      sources[tab.id] = "local";
+      tab.hint = `${data.length} mismatches`;
+    }
+
+    async function loadUploads() {
+      if (!apiReady) return;
+      const res = await fetch(API.list);
+      if (!res.ok) return;
+      const body = await res.json();
+      const uploads = Array.isArray(body.uploads) ? body.uploads : [];
+      for (const meta of uploads) {
+        if (!meta?.id) continue;
+        try {
+          const shared = await fetchShared(meta.id);
+          if (shared) addUploadedTab(shared.meta || meta, shared.data, "shared");
+        } catch {
+          /* skip broken upload */
         }
-      } catch {
-        /* fall back to bundled local JSON */
       }
-      const data = await fetchLocal(def.file);
-      cache[slot] = data;
-      sources[slot] = "local";
-      def.hint = `${data.length} mismatches`;
     }
 
     async function probeApi() {
@@ -1020,8 +1068,8 @@
         apiReady = false;
       }
       setShareStatus(apiReady
-        ? "Shared storage ready — upload overwrites the current tab for everyone"
-        : "Local mode — shared upload works after Netlify deploy");
+        ? "Ready — Add shared JSON creates a new tab (originals stay)"
+        : "Local mode — shared new tabs work after Netlify deploy");
       els.uploadShared.disabled = !apiReady;
     }
 
@@ -1043,9 +1091,10 @@
     }
 
     function showTab(id) {
-      current = FILES.find((f) => f.id === id) || FILES[0];
+      current = findTab(id);
       items = cache[current.id] || [];
       page = 1;
+      verdictFilter = "all";
       els.loader.classList.add("hidden");
       els.drop.classList.add("hidden");
       render();
@@ -1054,12 +1103,14 @@
     async function boot() {
       await probeApi();
       try {
-        await Promise.all([loadSlot("gemini"), loadSlot("meta"), loadSlot("old")]);
+        tabs = BUILTIN.map((t) => ({ ...t }));
+        await Promise.all(tabs.map((t) => loadBuiltin(t)));
+        await loadUploads();
         showTab("gemini");
       } catch {
         els.loader.classList.add("hidden");
         els.drop.classList.remove("hidden");
-        els.dropCopy.textContent = "Couldn’t load local or shared JSON. Choose a file, or deploy with Netlify Functions.";
+        els.dropCopy.textContent = "Couldn’t load local JSON. Choose a file, or deploy with Netlify Functions.";
         renderFiles();
       }
     }
@@ -1077,14 +1128,15 @@
         return;
       }
 
+      const label = (els.uploadLabel.value.trim() || file.name.replace(/\.json$/i, "") || "Upload").slice(0, 60);
       els.uploadShared.disabled = true;
-      setShareStatus(`Uploading to ${current.label}…`);
+      setShareStatus(`Creating new tab “${label}”…`);
       try {
         const res = await fetch(API.upload, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            slot: current.id,
+            label,
             filename: file.name,
             data,
           }),
@@ -1092,11 +1144,10 @@
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error || `Upload failed (${res.status})`);
 
-        cache[current.id] = data;
-        sources[current.id] = "shared";
-        current.hint = `${data.length} mismatches`;
-        showTab(current.id);
-        setShareStatus(`Shared ${current.label} updated · ${data.length} questions · visible to everyone`);
+        const tab = addUploadedTab(body.meta, data, "shared");
+        els.uploadLabel.value = "";
+        showTab(tab.id);
+        setShareStatus(`New tab “${tab.label}” added · ${data.length} questions · originals unchanged`);
       } catch (err) {
         setShareStatus(err.message || "Upload failed");
       } finally {
@@ -1161,13 +1212,6 @@
       URL.revokeObjectURL(url);
     });
 
-    els.pick.addEventListener("click", () => els.file.click());
-    els.file.addEventListener("change", async () => {
-      const file = els.file.files[0];
-      if (!file) return;
-      useManual(JSON.parse(await file.text()));
-    });
-
     els.uploadShared.addEventListener("click", () => {
       if (!apiReady) {
         setShareStatus("Deploy to Netlify first, then upload works for everyone");
@@ -1183,14 +1227,26 @@
       await uploadSharedFile(file);
     });
 
-    function useManual(data) {
+    function useManual(data, filename) {
       const rows = Array.isArray(data) ? data : [];
-      cache[current.id] = rows;
-      sources[current.id] = "local";
-      current.hint = `${rows.length} mismatches`;
-      showTab(current.id);
-      setShareStatus("Loaded only in this browser — use Upload to shared for everyone");
+      if (!rows.length) {
+        setShareStatus("Empty JSON — nothing to show");
+        return;
+      }
+      const label = (els.uploadLabel?.value.trim() || String(filename || "Local upload").replace(/\.json$/i, "")).slice(0, 60);
+      const id = `local-${Date.now().toString(36)}`;
+      const tab = addUploadedTab({ id, label, brand: "Upload", filename }, rows, "local");
+      if (els.uploadLabel) els.uploadLabel.value = "";
+      showTab(tab.id);
+      setShareStatus(`Local tab “${tab.label}” added in this browser only — use Add shared JSON for everyone`);
     }
+
+    els.pick.addEventListener("click", () => els.file.click());
+    els.file.addEventListener("change", async () => {
+      const file = els.file.files[0];
+      if (!file) return;
+      useManual(JSON.parse(await file.text()), file.name);
+    });
 
     boot();
   </script>
