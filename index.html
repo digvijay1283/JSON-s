@@ -202,6 +202,88 @@
     .share-bar .share-btn:disabled { opacity: 0.5; cursor: default; }
     .share-bar .share-status { color: var(--muted); border: 1px solid var(--line); background: var(--card); }
 
+    .admin-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      margin-left: auto;
+    }
+
+    .admin-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .admin-panel.hidden { display: none !important; }
+
+    .admin-panel input {
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0 10px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: #fff;
+      min-width: 140px;
+    }
+
+    .admin-panel .admin-go,
+    .admin-panel .admin-out {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 0;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .admin-panel .admin-go { background: var(--ink); color: #fff; }
+    .admin-panel .admin-out { background: #f3efe6; color: var(--ink); border: 1px solid var(--line); }
+    .admin-panel .admin-msg { font-size: 12px; color: var(--muted); }
+
+    .files { align-items: stretch; }
+
+    .file-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .file-del {
+      appearance: none;
+      border: 1px solid #e0c9c9;
+      background: #fff5f5;
+      color: #8a2f2f;
+      min-width: 36px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 8px;
+    }
+
+    .file-del:hover { background: #ffe8e8; }
+
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -626,6 +708,15 @@
     <div class="model-banner">
       <span class="label">Showing</span>
       <span class="model-pill" id="model-pill">—</span>
+      <button class="admin-btn" id="admin-toggle" type="button">Admin</button>
+    </div>
+
+    <div class="admin-panel hidden" id="admin-panel">
+      <input id="admin-id" type="text" placeholder="Admin id" autocomplete="username" />
+      <input id="admin-pass" type="password" placeholder="Password" autocomplete="current-password" />
+      <button class="admin-go" id="admin-login" type="button">Unlock delete</button>
+      <button class="admin-out hidden" id="admin-logout" type="button">Lock</button>
+      <span class="admin-msg" id="admin-msg">Enter admin id and password to delete uploaded tabs</span>
     </div>
 
     <div class="files" id="files"></div>
@@ -695,6 +786,8 @@
       upload: "/api/upload-json",
       get: "/api/get-json",
       list: "/api/list-json",
+      login: "/api/admin-login",
+      remove: "/api/delete-json",
     };
 
     let tabs = BUILTIN.map((t) => ({ ...t }));
@@ -706,6 +799,8 @@
     let verdictFilter = "all";
     let verdicts = loadVerdicts();
     let apiReady = false;
+    let adminOpen = false;
+    let adminCreds = null;
 
     const els = {
       files: document.getElementById("files"),
@@ -730,6 +825,13 @@
       uploadFile: document.getElementById("upload-file"),
       uploadLabel: document.getElementById("upload-label"),
       shareStatus: document.getElementById("share-status"),
+      adminToggle: document.getElementById("admin-toggle"),
+      adminPanel: document.getElementById("admin-panel"),
+      adminId: document.getElementById("admin-id"),
+      adminPass: document.getElementById("admin-pass"),
+      adminLogin: document.getElementById("admin-login"),
+      adminLogout: document.getElementById("admin-logout"),
+      adminMsg: document.getElementById("admin-msg"),
     };
 
     function loadVerdicts() {
@@ -1009,12 +1111,36 @@
     }
 
     function renderFiles() {
-      els.files.innerHTML = tabs.map((f) => `
-        <button type="button" class="file-btn ${current.id === f.id ? "active" : ""}" data-id="${f.id}">
-          ${escapeHtml(f.label)}
-          <small>${escapeHtml(f.hint)} · ${sourceLabel(f)}</small>
-        </button>
-      `).join("");
+      els.files.innerHTML = tabs.map((f) => {
+        const del = adminCreds && !f.builtin
+          ? `<button type="button" class="file-del" data-del="${escapeHtml(f.id)}" title="Delete uploaded JSON">Delete</button>`
+          : "";
+        return `
+          <div class="file-wrap">
+            <button type="button" class="file-btn ${current.id === f.id ? "active" : ""}" data-id="${escapeHtml(f.id)}">
+              ${escapeHtml(f.label)}
+              <small>${escapeHtml(f.hint)} · ${sourceLabel(f)}</small>
+            </button>
+            ${del}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminPanel() {
+      els.adminPanel.classList.toggle("hidden", !adminOpen);
+      const unlocked = Boolean(adminCreds);
+      els.adminLogin.classList.toggle("hidden", unlocked);
+      els.adminLogout.classList.toggle("hidden", !unlocked);
+      els.adminId.disabled = unlocked;
+      els.adminPass.disabled = unlocked;
+      if (unlocked) {
+        els.adminMsg.textContent = "Admin unlocked — Delete appears on uploaded tabs only";
+        els.adminToggle.textContent = "Admin · on";
+      } else {
+        els.adminMsg.textContent = "Enter admin id and password to delete uploaded tabs";
+        els.adminToggle.textContent = "Admin";
+      }
     }
 
     function renderHeader() {
@@ -1086,6 +1212,7 @@
       renderFiles();
       renderHeader();
       renderCats();
+      renderAdminPanel();
       renderPagers(pages, visible.length > 0);
       typeset(els.list);
     }
@@ -1155,10 +1282,100 @@
       }
     }
 
+    async function deleteUploaded(id) {
+      const tab = tabs.find((t) => t.id === id);
+      if (!tab || tab.builtin) return;
+      if (!confirm(`Delete “${tab.label}”? This removes it for everyone.`)) return;
+
+      if (String(id).startsWith("local-")) {
+        removeTabLocal(id);
+        setShareStatus(`Deleted local tab “${tab.label}”`);
+        return;
+      }
+
+      if (!adminCreds) {
+        els.adminMsg.textContent = "Unlock admin first";
+        return;
+      }
+
+      try {
+        const res = await fetch(API.remove, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Id": adminCreds.id,
+            "X-Admin-Pass": adminCreds.pass,
+          },
+          body: JSON.stringify({ id }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || `Delete failed (${res.status})`);
+        removeTabLocal(id);
+        setShareStatus(`Deleted shared tab “${tab.label}” for everyone`);
+      } catch (err) {
+        els.adminMsg.textContent = err.message || "Delete failed";
+      }
+    }
+
+    function removeTabLocal(id) {
+      tabs = tabs.filter((t) => t.id !== id);
+      delete cache[id];
+      delete sources[id];
+      if (current.id === id) showTab(tabs[0]?.id || "gemini");
+      else render();
+    }
+
     els.files.addEventListener("click", (e) => {
+      const del = e.target.closest(".file-del");
+      if (del) {
+        deleteUploaded(del.dataset.del);
+        return;
+      }
       const btn = e.target.closest(".file-btn");
       if (!btn || btn.dataset.id === current.id) return;
       showTab(btn.dataset.id);
+    });
+
+    els.adminToggle.addEventListener("click", () => {
+      adminOpen = !adminOpen;
+      renderAdminPanel();
+      if (adminOpen && !adminCreds) els.adminId.focus();
+    });
+
+    els.adminLogin.addEventListener("click", async () => {
+      const id = els.adminId.value.trim();
+      const pass = els.adminPass.value;
+      if (!id || !pass) {
+        els.adminMsg.textContent = "Enter both admin id and password";
+        return;
+      }
+      if (!apiReady) {
+        adminCreds = { id, pass };
+        render();
+        els.adminMsg.textContent = "Local admin mode — can delete local tabs; shared delete needs Netlify env";
+        return;
+      }
+      try {
+        const res = await fetch(API.login, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, pass }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || "Login failed");
+        adminCreds = { id, pass };
+        render();
+      } catch (err) {
+        adminCreds = null;
+        els.adminMsg.textContent = err.message || "Login failed";
+        renderAdminPanel();
+      }
+    });
+
+    els.adminLogout.addEventListener("click", () => {
+      adminCreds = null;
+      els.adminPass.value = "";
+      render();
     });
 
     els.search.addEventListener("input", () => { page = 1; render(); });
