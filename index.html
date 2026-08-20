@@ -217,12 +217,22 @@
       margin: 0 4px;
     }
 
-    .export {
+    .export, .filter {
       appearance: none;
       font: inherit;
       font-weight: 650;
       color: var(--ink);
       cursor: pointer;
+    }
+
+    .filter {
+      height: 48px;
+      padding: 0 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
     }
 
     .cats {
@@ -561,7 +571,7 @@
   <div class="wrap">
     <div class="eyebrow"><span class="dot"></span> Flagged questions · Human review</div>
     <h1>Review queue</h1>
-    <p class="lede" id="lede">Start with the short queue. Green is the database option. Yellow is what the model chose. Mark a verdict on each card.</p>
+    <p class="lede" id="lede">Green is the database option. Yellow is what the model chose. Switch between Gemini, Meta, and Old.</p>
 
     <div class="model-banner">
       <span class="label">Showing</span>
@@ -579,10 +589,16 @@
         <input id="search" type="search" placeholder="Search questions, options, or IDs…" autocomplete="off" />
       </label>
       <div class="stat">Showing <b id="shown">0</b> of <b id="total">0</b></div>
+      <select class="filter" id="verdict-filter" aria-label="Filter by verdict">
+        <option value="all">All verdicts</option>
+        <option value="unreviewed">No verdict yet</option>
+        <option value="original">Database option is correct</option>
+        <option value="ai">AI option is correct</option>
+        <option value="both_correct">Both are correct</option>
+        <option value="both_wrong">Both are wrong</option>
+      </select>
       <button class="export" id="export" type="button">Export verdicts</button>
     </div>
-
-    <div class="cats" id="cats"></div>
 
     <div class="legend" id="legend">
       <span class="swatch"><i class="db"></i> Database option</span>
@@ -598,7 +614,7 @@
 
     <div id="pager-top" class="pager hidden"></div>
     <div id="loader" class="loader">Loading questions…</div>
-    <div id="empty" class="empty hidden">No questions match that filter.</div>
+    <div id="empty" class="empty hidden">No questions match that search or verdict.</div>
     <div id="list" class="list"></div>
     <div id="pager-bottom" class="pager bottom hidden"></div>
   </div>
@@ -607,37 +623,23 @@
     const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const PAGE_SIZE = 10;
     const STORE_KEY = "audit-verdicts-review";
-    const CONFIRMED = new Set([
-      "094087b8-ce55-406b-9a2b-879d83e13300",
-      "128edec4-da6d-4756-b4c8-110ce957eacc",
-      "31dbbc68-e671-4fde-9475-2039d51483ac",
-      "37971a49-b1d8-4bfa-a2e2-3b94813af74c",
-    ]);
-    const NEW_V9 = "35475648-9245-4155-9e9b-e90d150d57aa";
-    const META_OVERLAP = "554bf080-67f4-4de3-b3c2-152acf29c888";
     const MISMATCH_VERDICTS = [
       { id: "original", label: "Database option is correct" },
       { id: "ai", label: "AI option is correct" },
       { id: "both_correct", label: "Both are correct" },
       { id: "both_wrong", label: "Both are wrong" },
     ];
-    const FAIL_VERDICTS = [
-      { id: "re_run", label: "Needs re-run" },
-      { id: "ignore", label: "Ignore this batch" },
-      { id: "reviewed", label: "Reviewed" },
-    ];
     const FILES = [
-      { id: "start", label: "Start here", hint: "6 priority items", brand: "Gemini + Meta" },
-      { id: "gemini-v8", label: "Gemini v8", hint: "173 mismatches", brand: "Gemini", file: "./data/mismatches-v8.json" },
-      { id: "gemini-v9", label: "Gemini v9", hint: "5 mismatches", brand: "Gemini", file: "./data/mismatches-v9%20(4).json" },
-      { id: "meta", label: "Meta failures", hint: "6 batches, not 63 rows", brand: "Meta", file: "./data/failures-v9%20(1).json" },
+      { id: "gemini", label: "Gemini", hint: "5 mismatches", brand: "Gemini", file: "./data/mismatches-v9%20(4).json" },
+      { id: "meta", label: "Meta", hint: "6 mismatches", brand: "Meta", file: "./data/mismatches-v9%20(5).json" },
+      { id: "old", label: "Old", hint: "173 mismatches", brand: "Gemini", file: "./data/mismatches-v8.json" },
     ];
 
-    let cache = { v8: [], v9: [], meta: [] };
+    let cache = { gemini: [], meta: [], old: [] };
     let current = FILES[0];
     let items = [];
     let page = 1;
-    let filter = "all";
+    let verdictFilter = "all";
     let verdicts = loadVerdicts();
 
     const els = {
@@ -654,11 +656,11 @@
       pick: document.getElementById("pick"),
       file: document.getElementById("file"),
       list: document.getElementById("list"),
-      cats: document.getElementById("cats"),
       legend: document.getElementById("legend"),
       pagerTop: document.getElementById("pager-top"),
       pagerBottom: document.getElementById("pager-bottom"),
       exportBtn: document.getElementById("export"),
+      verdictFilter: document.getElementById("verdict-filter"),
     };
 
     function loadVerdicts() {
@@ -671,7 +673,7 @@
     }
 
     function verdictKey(item) {
-      return item.batchId || item.questionId;
+      return `${current.id}:${item.questionId}`;
     }
 
     function getVerdict(item) {
@@ -768,84 +770,9 @@
       return d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
     }
 
-    function why(item) {
-      if (item.kind === "never") return "Never ran";
-      if (item.kind === "batch") return `${item.questionIds.length} questions, 1 broken batch`;
-      if (CONFIRMED.has(item.questionId)) return "Confirmed in Gemini v8 and v9";
-      if (item.questionId === NEW_V9) return "New in Gemini v9";
-      if (item.questionId === META_OVERLAP) return "Also in Meta failures — same AI option";
-      return "";
-    }
-
-    function priority(item) {
-      if (CONFIRMED.has(item.questionId)) return 0;
-      if (item.questionId === NEW_V9) return 1;
-      if (item.questionId === META_OVERLAP) return 2;
-      if (item.kind === "never") return 3;
-      if (item.kind === "batch") return 4;
-      return 5;
-    }
-
-    function parseAnswers(raw) {
-      try {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed?.a)) return parsed.a;
-      } catch { /* ignore */ }
-      return [];
-    }
-
-    function groupFailures(rows) {
-      const batches = new Map();
-      const never = [];
-      for (const row of rows) {
-        if (row.reason === "missing_explanation" || row.raw === "(empty)" || !row.model) {
-          never.push({
-            ...row,
-            kind: "never",
-            batchId: `never-${row.questionId}`,
-          });
-          continue;
-        }
-        const key = row.raw || "unknown";
-        if (!batches.has(key)) {
-          batches.set(key, {
-            kind: "batch",
-            batchId: `batch-${batches.size + 1}`,
-            reason: row.reason,
-            model: row.model,
-            processedAt: row.processedAt,
-            raw: row.raw,
-            answers: parseAnswers(row.raw),
-            questionIds: [],
-          });
-        }
-        const batch = batches.get(key);
-        batch.questionIds.push(row.questionId);
-        if (row.questionId === META_OVERLAP) batch.hasOverlap = true;
-      }
-      return [...batches.values(), ...never];
-    }
-
-    function startQueue() {
-      const fromV9 = cache.v9.slice();
-      const overlap = cache.v8.find((q) => q.questionId === META_OVERLAP);
-      return overlap ? [...fromV9, overlap] : fromV9;
-    }
-
-    function itemsFor(tab) {
-      if (tab === "start") return startQueue().sort((a, b) => priority(a) - priority(b));
-      if (tab === "gemini-v8") return cache.v8.slice().sort((a, b) => priority(a) - priority(b));
-      if (tab === "gemini-v9") return cache.v9.slice().sort((a, b) => priority(a) - priority(b));
-      return groupFailures(cache.meta);
-    }
-
-    function verdictsFor(item) {
-      return item.kind ? FAIL_VERDICTS : MISMATCH_VERDICTS;
-    }
-
     function verdictHtml(item) {
       const chosen = getVerdict(item);
-      const radios = verdictsFor(item).map((v) => `
+      const radios = MISMATCH_VERDICTS.map((v) => `
         <label>
           <input type="radio" name="verdict-${escapeHtml(verdictKey(item))}" value="${v.id}" ${chosen === v.id ? "checked" : ""} />
           <span>${v.label}</span>
@@ -861,60 +788,7 @@
 
     function cardHtml(item, index) {
       const n = String(index + 1).padStart(3, "0");
-      const note = why(item);
       const brand = modelBrand(item.model);
-      const top = `
-        <div class="card-top">
-          <div class="num-wrap">
-            <span class="num">${item.kind ? "Batch" : "Question"} ${n}</span>
-            ${note ? `<span class="why">${escapeHtml(note)}</span>` : ""}
-          </div>
-          ${item.questionId ? `<button class="qid" type="button" data-id="${escapeHtml(item.questionId)}">${escapeHtml(item.questionId)}</button>` : "<span></span>"}
-        </div>
-      `;
-      const meta = `
-        <div class="meta">
-          <span class="tag ai">${escapeHtml(brand)}</span>
-          <span>${escapeHtml(modelFull(item.model))}</span>
-          <span>${formatDate(item.processedAt)}</span>
-          <span>${escapeHtml(item.status || item.reason || "")}</span>
-        </div>
-      `;
-
-      if (item.kind === "batch") {
-        const answers = item.answers.map((text, i) => `
-          <div class="opt">
-            <div class="letter">${i + 1}</div>
-            <div class="opt-text">${formatText(text)}</div>
-            <div class="tags">${text === "?" ? '<span class="tag note">Unsure</span>' : ""}</div>
-          </div>
-        `).join("");
-        const ids = item.questionIds.map((id) => `
-          <button class="qid" type="button" data-id="${escapeHtml(id)}">${escapeHtml(id.slice(0, 8))}…</button>
-        `).join("");
-        return `
-          <article class="card ${item.hasOverlap ? "priority" : ""}">
-            ${top}
-            <div class="qtext">Meta returned ${item.answers.length || "several"} answers in one dump. Review the batch, not ${item.questionIds.length} separate cards.</div>
-            <div class="answers">${answers}</div>
-            <div class="ids">${ids}</div>
-            ${verdictHtml(item)}
-            ${meta}
-          </article>
-        `;
-      }
-
-      if (item.kind === "never") {
-        return `
-          <article class="card">
-            ${top}
-            <div class="qtext">This question never got an AI answer.</div>
-            ${verdictHtml(item)}
-            ${meta}
-          </article>
-        `;
-      }
-
       const options = (item.options || []).map((opt, i) => {
         const letter = LETTERS[(opt.id ? opt.id - 1 : i)] || i + 1;
         return `
@@ -927,12 +801,20 @@
       }).join("");
 
       return `
-        <article class="card ${priority(item) < 3 ? "priority" : ""}">
-          ${top}
+        <article class="card">
+          <div class="card-top">
+            <span class="num">Question ${n}</span>
+            <button class="qid" type="button" data-id="${escapeHtml(item.questionId)}">${escapeHtml(item.questionId)}</button>
+          </div>
           <div class="qtext">${formatText(item.question)}</div>
           <div class="options">${options}</div>
           ${verdictHtml(item)}
-          ${meta}
+          <div class="meta">
+            <span class="tag ai">${escapeHtml(brand)}</span>
+            <span>${escapeHtml(modelFull(item.model))}</span>
+            <span>${formatDate(item.processedAt)}</span>
+            <span>${escapeHtml(item.status || "")}</span>
+          </div>
         </article>
       `;
     }
@@ -943,51 +825,23 @@
         item.question,
         item.questionId,
         item.model,
-        item.reason,
-        item.raw,
-        ...(item.questionIds || []),
         ...(item.options || []).map((o) => o.text),
-        ...(item.answers || []),
       ].join(" ").toLowerCase();
       return hay.includes(q);
     }
 
-    function inFilter(item) {
+    function matchesVerdict(item) {
+      if (verdictFilter === "all") return true;
       const v = getVerdict(item);
-      if (filter === "all") return true;
-      if (filter === "unreviewed") return !v;
-      if (filter === "priority") return priority(item) < 3 || item.hasOverlap;
-      return v === filter;
-    }
-
-    function categories() {
-      const first = items[0];
-      const list = first?.kind ? FAIL_VERDICTS : MISMATCH_VERDICTS;
-      return [
-        { id: "all", label: "All" },
-        { id: "priority", label: "Review first" },
-        { id: "unreviewed", label: "Unreviewed" },
-        ...list,
-      ];
-    }
-
-    function counts() {
-      const tally = { all: items.length, unreviewed: 0, priority: 0 };
-      for (const v of (items[0]?.kind ? FAIL_VERDICTS : MISMATCH_VERDICTS)) tally[v.id] = 0;
-      for (const item of items) {
-        if (priority(item) < 3 || item.hasOverlap) tally.priority += 1;
-        const chosen = getVerdict(item);
-        if (!chosen) tally.unreviewed += 1;
-        else if (tally[chosen] != null) tally[chosen] += 1;
-      }
-      return tally;
+      if (verdictFilter === "unreviewed") return !v;
+      return v === verdictFilter;
     }
 
     function filtered() {
       const q = els.search.value.trim().toLowerCase();
       return items
         .map((item, i) => ({ item, i }))
-        .filter(({ item }) => matches(item, q) && inFilter(item));
+        .filter(({ item }) => matches(item, q) && matchesVerdict(item));
     }
 
     function pageButtons(pages) {
@@ -1033,32 +887,14 @@
       els.files.innerHTML = FILES.map((f) => `
         <button type="button" class="file-btn ${current.id === f.id ? "active" : ""}" data-id="${f.id}">
           ${escapeHtml(f.label)}
-          <small>${escapeHtml(f.hint)} · ${escapeHtml(f.brand)}</small>
-        </button>
-      `).join("");
-    }
-
-    function renderCats() {
-      const tally = counts();
-      els.cats.innerHTML = categories().map((c) => `
-        <button type="button" class="cat ${filter === c.id ? "active" : ""}" data-cat="${c.id}">
-          ${c.label} <b>${tally[c.id] || 0}</b>
+          <small>${escapeHtml(f.hint)}</small>
         </button>
       `).join("");
     }
 
     function renderHeader() {
-      const copy = {
-        start: ["Priority queue", "Review these 6 first: 4 Gemini disagreements confirmed twice, 1 new v9 question, and 1 Meta overlap."],
-        "gemini-v8": ["Gemini", "Full mismatch list. Confirmed v8+v9 items are at the top."],
-        "gemini-v9": ["Gemini", "Short re-audit. Four already appeared in v8 with the same answers."],
-        meta: ["Meta", "Grouped into batches. Do not review 63 duplicate cards."],
-      }[current.id];
-      els.pill.innerHTML = `${escapeHtml(copy[0])} <span class="full">${escapeHtml(current.hint)}</span>`;
-      els.lede.textContent = copy[1];
-      els.legend.innerHTML = current.id === "meta"
-        ? `<span class="swatch"><i class="ai"></i> One Meta dump, many question IDs</span>`
-        : `<span class="swatch"><i class="db"></i> Database option</span><span class="swatch"><i class="ai"></i> AI selected</span>`;
+      els.pill.innerHTML = `${escapeHtml(current.label)} <span class="full">${escapeHtml(current.hint)}</span>`;
+      els.lede.textContent = "Green is the database option. Yellow is what the model chose. Switch between Gemini, Meta, and Old.";
     }
 
     function render() {
@@ -1073,16 +909,14 @@
       els.list.innerHTML = slice.map(({ item, i }) => cardHtml(item, i)).join("");
       renderFiles();
       renderHeader();
-      renderCats();
       renderPagers(pages, visible.length > 0);
       typeset(els.list);
     }
 
     function showTab(id) {
       current = FILES.find((f) => f.id === id) || FILES[0];
-      items = itemsFor(current.id);
+      items = cache[current.id] || [];
       page = 1;
-      filter = current.id === "gemini-v8" ? "priority" : "all";
       els.loader.classList.add("hidden");
       els.drop.classList.add("hidden");
       render();
@@ -1090,13 +924,16 @@
 
     async function boot() {
       try {
-        const [v8, v9, meta] = await Promise.all([
-          fetch("./data/mismatches-v8.json").then((r) => { if (!r.ok) throw new Error("v8"); return r.json(); }),
-          fetch("./data/mismatches-v9%20(4).json").then((r) => { if (!r.ok) throw new Error("v9"); return r.json(); }),
-          fetch("./data/failures-v9%20(1).json").then((r) => { if (!r.ok) throw new Error("meta"); return r.json(); }),
+        const [gemini, meta, old] = await Promise.all([
+          fetch("./data/mismatches-v9%20(4).json").then((r) => { if (!r.ok) throw new Error("gemini"); return r.json(); }),
+          fetch("./data/mismatches-v9%20(5).json").then((r) => { if (!r.ok) throw new Error("meta"); return r.json(); }),
+          fetch("./data/mismatches-v8.json").then((r) => { if (!r.ok) throw new Error("old"); return r.json(); }),
         ]);
-        cache = { v8, v9, meta };
-        showTab("start");
+        cache = { gemini, meta, old };
+        FILES[0].hint = `${gemini.length} mismatches`;
+        FILES[1].hint = `${meta.length} mismatches`;
+        FILES[2].hint = `${old.length} mismatches`;
+        showTab("gemini");
       } catch {
         els.loader.classList.add("hidden");
         els.drop.classList.remove("hidden");
@@ -1110,15 +947,13 @@
       showTab(btn.dataset.id);
     });
 
-    els.cats.addEventListener("click", (e) => {
-      const btn = e.target.closest(".cat");
-      if (!btn) return;
-      filter = btn.dataset.cat;
+    els.search.addEventListener("input", () => { page = 1; render(); });
+
+    els.verdictFilter.addEventListener("change", () => {
+      verdictFilter = els.verdictFilter.value;
       page = 1;
       render();
     });
-
-    els.search.addEventListener("input", () => { page = 1; render(); });
 
     function onPager(e) {
       const btn = e.target.closest("button[data-page]");
@@ -1136,8 +971,7 @@
       if (!input) return;
       verdicts[input.name.slice("verdict-".length)] = input.value;
       saveVerdicts();
-      if (filter !== "all") render();
-      else renderCats();
+      if (verdictFilter !== "all") render();
     });
 
     els.list.addEventListener("click", async (e) => {
@@ -1170,9 +1004,8 @@
 
     function useManual(data) {
       const rows = Array.isArray(data) ? data : [];
-      if (rows[0]?.options) cache.v8 = rows;
-      else cache.meta = rows;
-      showTab(rows[0]?.options ? "gemini-v8" : "meta");
+      cache[current.id] = rows;
+      showTab(current.id);
     }
 
     boot();

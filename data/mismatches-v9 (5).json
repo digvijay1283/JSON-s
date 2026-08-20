@@ -1,0 +1,445 @@
+[
+  {
+    "auditVersion": 9,
+    "questionId": "094087b8-ce55-406b-9a2b-879d83e13300",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 3,
+    "aiOptionId": 2,
+    "storedText": "Arthropoda - body divided into head, thorax and abdomen and respiration by tracheae ",
+    "aiText": "Mollusca - normally oviparous and development through a trochophore or veliger larva ",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "meta/muse-spark-1.2-contributor",
+    "promptTokens": 212,
+    "completionTokens": 132,
+    "processedAt": "2026-08-20T04:13:35.397Z",
+    "votes": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2
+      }
+    ],
+    "models": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2,
+        "text": "Mollusca - normally oviparous and development through a trochophore or veliger larva ",
+        "status": "mismatch",
+        "promptTokens": 212,
+        "completionTokens": 132
+      }
+    ],
+    "modelsAgree": null,
+    "question": "Which one of the following phyla is correctly matched with its two general characteristics?",
+    "options": [
+      {
+        "id": 1,
+        "text": "echinodermata - pentamerous radial symmetry and mostly internal fertilization",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "Mollusca - normally oviparous and development through a trochophore or veliger larva",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": true
+        }
+      },
+      {
+        "id": 3,
+        "text": "Arthropoda - body divided into head, thorax and abdomen and respiration by tracheae",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "Chordata - notochord at some stage and separate anal and urinary openings to the outside.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "105713ad-f173-4608-9fa4-96a3dca90210",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 2,
+    "aiOptionId": 1,
+    "storedText": "1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>5</sup> 3s<sup>1</sup>",
+    "aiText": "1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>3</sup>",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "meta/muse-spark-1.2-contributor",
+    "promptTokens": 180,
+    "completionTokens": 204,
+    "processedAt": "2026-08-20T04:14:41.209Z",
+    "votes": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 1
+      }
+    ],
+    "models": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 1,
+        "text": "1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>3</sup>",
+        "status": "mismatch",
+        "promptTokens": 180,
+        "completionTokens": 204
+      }
+    ],
+    "modelsAgree": null,
+    "question": "With which of the following electronic configuration an atom has the lowest ionisation enthalpy ?",
+    "options": [
+      {
+        "id": 1,
+        "text": "1s^(2) 2s^(2) 2p^(3)",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": true
+        }
+      },
+      {
+        "id": 2,
+        "text": "1s^(2) 2s^(2) 2p^(5) 3s^(1)",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 3,
+        "text": "1s^(2) 2s^(2) 2p^(6)",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "1s^(2) 2s^(2) 2p^(5)",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "21eb0fb2-35cf-4c29-b3d6-0b38a7a13caa",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 1,
+    "aiOptionId": 2,
+    "storedText": "Zygote into the fallopian tube. ",
+    "aiText": "Ovum into the fallopian tube. ",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "meta/muse-spark-1.2-contributor",
+    "promptTokens": 223,
+    "completionTokens": 247,
+    "processedAt": "2026-08-20T04:17:04.419Z",
+    "votes": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2
+      }
+    ],
+    "models": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2,
+        "text": "Ovum into the fallopian tube. ",
+        "status": "mismatch",
+        "promptTokens": 223,
+        "completionTokens": 247
+      }
+    ],
+    "modelsAgree": null,
+    "question": "Assisted reproductive technology, IVF involves transfer of :",
+    "options": [
+      {
+        "id": 1,
+        "text": "Zygote into the fallopian tube.",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "Ovum into the fallopian tube.",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": true
+        }
+      },
+      {
+        "id": 3,
+        "text": "Embryo with 16 blastomeres into the fallopian tube",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "Zygote into the uterus",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "25d2fcaa-162d-41b8-901c-6ada7aef8064",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 3,
+    "aiOptionId": 2,
+    "storedText": "digestive system",
+    "aiText": "skin and eyes",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "meta/muse-spark-1.2-contributor",
+    "promptTokens": 214,
+    "completionTokens": 209,
+    "processedAt": "2026-08-20T04:17:52.703Z",
+    "votes": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2
+      }
+    ],
+    "models": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2,
+        "text": "skin and eyes",
+        "status": "mismatch",
+        "promptTokens": 214,
+        "completionTokens": 209
+      }
+    ],
+    "modelsAgree": null,
+    "question": "Jaundice is a disorder of",
+    "options": [
+      {
+        "id": 1,
+        "text": "excretory system",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "skin and eyes",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": true
+        }
+      },
+      {
+        "id": 3,
+        "text": "digestive system",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "circulatoy system.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "28f69089-227e-4edb-806b-150b53cb8bc7",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 1,
+    "aiOptionId": 2,
+    "storedText": "real basic units of classification",
+    "aiText": "the lowest units of classification",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "meta/muse-spark-1.2-contributor",
+    "promptTokens": 250,
+    "completionTokens": 524,
+    "processedAt": "2026-08-20T04:18:15.463Z",
+    "votes": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2
+      }
+    ],
+    "models": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 2,
+        "text": "the lowest units of classification",
+        "status": "mismatch",
+        "promptTokens": 250,
+        "completionTokens": 524
+      }
+    ],
+    "modelsAgree": null,
+    "question": "Species are considered as",
+    "options": [
+      {
+        "id": 1,
+        "text": "real basic units of classification",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 2,
+        "text": "the lowest units of classification",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": true
+        }
+      },
+      {
+        "id": 3,
+        "text": "artificial concept of human mind which cannot be defined in absolute terms",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "real units of classification devised by taxonomists.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      }
+    ]
+  }
+,
+  {
+    "auditVersion": 9,
+    "questionId": "37971a49-b1d8-4bfa-a2e2-3b94813af74c",
+    "status": "mismatch",
+    "pass": "solve",
+    "hasExplanation": true,
+    "storedCorrectOptionId": 3,
+    "aiOptionId": 1,
+    "storedText": "Formation of the contractile ring, and formation of the phragmoplast",
+    "aiText": "Decondensation fromchromosomes. and reassembly of the nuclear lamina",
+    "confidence": null,
+    "fallbackUsed": false,
+    "model": "meta/muse-spark-1.2-contributor",
+    "promptTokens": 221,
+    "completionTokens": 458,
+    "processedAt": "2026-08-20T04:20:51.595Z",
+    "votes": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 1
+      }
+    ],
+    "models": [
+      {
+        "model": "meta/muse-spark-1.2-contributor",
+        "optionId": 1,
+        "text": "Decondensation fromchromosomes. and reassembly of the nuclear lamina",
+        "status": "mismatch",
+        "promptTokens": 221,
+        "completionTokens": 458
+      }
+    ],
+    "modelsAgree": null,
+    "question": "Which one of the following precedes reformation of the nuclear envelope during M phase of the cell cycle?",
+    "options": [
+      {
+        "id": 1,
+        "text": "Decondensation fromchromosomes. and reassembly of the nuclear lamina",
+        "storedCorrect": false,
+        "aiSelected": true,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": true
+        }
+      },
+      {
+        "id": 2,
+        "text": "Transcription from chromosomes, and reassembly of the nuclear lamina",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 3,
+        "text": "Formation of the contractile ring, and formation of the phragmoplast",
+        "storedCorrect": true,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      },
+      {
+        "id": 4,
+        "text": "Formation of the contractile ring, and transcription from chromosomes.",
+        "storedCorrect": false,
+        "aiSelected": false,
+        "selectedBy": {
+          "meta/muse-spark-1.2-contributor": false
+        }
+      }
+    ]
+  }
+]
